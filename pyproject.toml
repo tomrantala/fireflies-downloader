@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fireflies-downloader"
+version = "0.1.0"
+description = "Bulk download meeting transcripts from Fireflies.ai"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {text = "MIT"}
+authors = [
+    {name = "Tom Rantala"}
+]
+keywords = ["fireflies", "transcripts", "meetings", "api", "download"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "requests>=2.25.0",
+    "python-dateutil>=2.8.0",
+]
+
+[project.scripts]
+fireflies-download = "fireflies_downloader.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tomrantala/fireflies-downloader"
+Repository = "https://github.com/tomrantala/fireflies-downloader"
+Issues = "https://github.com/tomrantala/fireflies-downloader/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fireflies_downloader = ["py.typed"]
+
